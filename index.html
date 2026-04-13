@@ -1,0 +1,2559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHRONOS — Timeless Elegance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #c9a96e;
+            --accent-light: #e8d5b0;
+            --text-light: #f0ece3;
+            --text-muted: #a09880;
+            --bg-dark: #0d0d1a;
+            --bg-card: #1e1e30;
+            --gold: #d4a843;
+            --cream: #f5f0e8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 99998;
+            transition: all 0.3s ease;
+            opacity: 0.6;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            transition: all 0.5s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(13, 13, 26, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 60px;
+            border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+        }
+
+        .nav-logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 8px;
+            color: var(--accent);
+            text-decoration: none;
+            font-family: 'Georgia', serif;
+            position: relative;
+        }
+
+        .nav-logo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.4s ease;
+        }
+
+        .nav-logo:hover::after {
+            width: 100%;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent) !important;
+            padding: 10px 25px;
+            letter-spacing: 3px;
+            font-size: 12px;
+            transition: all 0.3s ease !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent) !important;
+            color: var(--bg-dark) !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(201, 169, 110, 0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 50%, rgba(26, 26, 46, 0.9) 0%, var(--bg-dark) 70%);
+            z-index: 1;
+        }
+
+        /* Animated particles */
+        .particles {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float-particle linear infinite;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.3; }
+            100% {
+                transform: translateY(-100px) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 30px;
+        }
+
+        .hero-eyebrow {
+            font-size: 11px;
+            letter-spacing: 8px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .hero-title {
+            font-size: clamp(50px, 8vw, 100px);
+            font-weight: 300;
+            line-height: 1;
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.8s forwards;
+        }
+
+        .hero-title .accent-word {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+            line-height: 1.8;
+            max-width: 500px;
+            margin: 0 auto 50px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.1s forwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.4s forwards;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 16px 45px;
+            border: none;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--bg-dark);
+            transform: translateX(-100%);
+            transition: transform 0.4s ease;
+        }
+
+        .btn-primary:hover::before {
+            transform: translateX(0);
+        }
+
+        .btn-primary span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary:hover span {
+            color: var(--accent);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            padding: 16px 45px;
+            border: 1px solid rgba(240, 236, 227, 0.3);
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.4s ease;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Analog Watch Animation */
+        .watch-hero {
+            position: absolute;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 2;
+            opacity: 0;
+            animation: watchReveal 1.5s ease 1.5s forwards;
+        }
+
+        @keyframes watchReveal {
+            from {
+                opacity: 0;
+                transform: translateY(-50%) scale(0.8) rotate(-10deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(-50%) scale(1) rotate(0deg);
+            }
+        }
+
+        .watch-svg-container {
+            width: 280px;
+            height: 280px;
+            position: relative;
+        }
+
+        .watch-glow {
+            position: absolute;
+            inset: -30px;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.2) 0%, transparent 70%);
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* SVG Watch */
+        .watch-face {
+            animation: watch-float 4s ease-in-out infinite;
+        }
+
+        @keyframes watch-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .hour-hand {
+            transform-origin: 140px 140px;
+            animation: rotate-hour 43200s linear infinite;
+        }
+
+        .minute-hand {
+            transform-origin: 140px 140px;
+            animation: rotate-minute 3600s linear infinite;
+        }
+
+        .second-hand {
+            transform-origin: 140px 140px;
+            animation: rotate-second 60s steps(60) infinite;
+        }
+
+        @keyframes rotate-hour {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotate-minute {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotate-second {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            animation: fadeIn 1s ease 2.5s forwards;
+        }
+
+        .scroll-text {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--accent), transparent);
+            animation: scroll-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scroll-pulse {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.5); opacity: 0.5; }
+        }
+
+        /* Section styles */
+        section {
+            padding: 120px 60px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 6px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(35px, 5vw, 60px);
+            font-weight: 300;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .section-title em {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        /* Marquee */
+        .marquee-section {
+            padding: 30px 0;
+            background: var(--accent);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee-track {
+            display: flex;
+            gap: 0;
+            animation: marquee 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        .marquee-item {
+            font-size: 13px;
+            letter-spacing: 6px;
+            color: var(--bg-dark);
+            text-transform: uppercase;
+            padding: 0 40px;
+            flex-shrink: 0;
+        }
+
+        .marquee-dot {
+            color: rgba(13, 13, 26, 0.5);
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* Products */
+        #collection {
+            background: var(--secondary);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(201, 169, 110, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(201, 169, 110, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(201, 169, 110, 0.4);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 30px rgba(201, 169, 110, 0.1);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+            filter: brightness(0.9) saturate(0.8);
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+            filter: brightness(1) saturate(1);
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent);
+            color: var(--bg-dark);
+            padding: 6px 14px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .product-info {
+            padding: 30px;
+        }
+
+        .product-category {
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 22px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 20px;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .product-btn {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 10px 20px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .product-btn:hover {
+            background: var(--accent);
+            color: var(--bg-dark);
+        }
+
+        /* Features */
+        #features {
+            background: var(--bg-dark);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #features::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 169, 110, 0.05), transparent 70%);
+            pointer-events: none;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 50px 30px;
+            border: 1px solid rgba(201, 169, 110, 0.08);
+            position: relative;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .feature-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.4s ease;
+        }
+
+        .feature-item:hover {
+            border-color: rgba(201, 169, 110, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .feature-item:hover::after {
+            width: 60%;
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .feature-icon svg {
+            width: 100%;
+            height: 100%;
+            stroke: var(--accent);
+            fill: none;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .feature-text {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* About / Story */
+        #story {
+            background: var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .story-content .section-label {
+            text-align: left;
+        }
+
+        .story-content .section-title {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .story-text {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 2;
+            margin-bottom: 20px;
+        }
+
+        .story-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+            padding-top: 50px;
+            border-top: 1px solid rgba(201, 169, 110, 0.2);
+        }
+
+        .stat-number {
+            font-size: 40px;
+            color: var(--accent);
+            font-weight: 300;
+            letter-spacing: -1px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .story-visual {
+            position: relative;
+        }
+
+        .story-image-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .story-image-wrapper img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            filter: brightness(0.7) sepia(0.2);
+            transition: filter 0.5s ease;
+        }
+
+        .story-image-wrapper:hover img {
+            filter: brightness(0.85) sepia(0.1);
+        }
+
+        .story-image-border {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .story-image-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Testimonials */
+        #testimonials {
+            background: var(--bg-dark);
+            overflow: hidden;
+        }
+
+        .testimonials-track {
+            display: flex;
+            gap: 30px;
+            padding: 20px 0;
+            overflow: hidden;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(201, 169, 110, 0.1);
+            padding: 40px;
+            min-width: 380px;
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(201, 169, 110, 0.3);
+        }
+
+        .quote-mark {
+            font-size: 80px;
+            color: var(--accent);
+            opacity: 0.2;
+            line-height: 0.5;
+            margin-bottom: 20px;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-text {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--bg-dark);
+            flex-shrink: 0;
+        }
+
+        .author-name {
+            font-size: 14px;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .author-title {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 2px;
+        }
+
+        .stars {
+            color: var(--accent);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        /* Newsletter */
+        #newsletter {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            position: relative;
+            overflow: hidden;
+            padding: 100px 60px;
+            text-align: center;
+        }
+
+        #newsletter::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(201, 169, 110, 0.1) 0%, transparent 70%);
+        }
+
+        .newsletter-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-title {
+            font-size: clamp(30px, 4vw, 50px);
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-sub {
+            color: var(--text-muted);
+            font-size: 14px;
+            letter-spacing: 1px;
+            margin-bottom: 40px;
+            line-height: 1.7;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            border-right: none;
+            color: var(--text-light);
+            padding: 16px 25px;
+            font-size: 13px;
+            letter-spacing: 2px;
+            outline: none;
+            transition: border-color 0.3s ease;
+            font-family: Georgia, serif;
+        }
+
+        .newsletter-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .newsletter-input:focus {
+            border-color: var(--accent);
+        }
+
+        .newsletter-submit {
+            background: var(--accent);
+            border: 1px solid var(--accent);
+            color: var(--bg-dark);
+            padding: 16px 30px;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .newsletter-submit:hover {
+            background: var(--bg-dark);
+            color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            border-top: 1px solid rgba(201, 169, 110, 0.1);
+            padding: 80px 60px 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+
+        .footer-brand .nav-logo {
+            display: block;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 280px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(201, 169, 110, 0.1);
+        }
+
+        .footer-col h4 {
+            font-size: 12px;
+            letter-spacing: 4px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-legal a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-legal a:hover {
+            color: var(--accent);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scramble text effect */
+        .scramble-text {
+            display: inline-block;
+        }
+
+        /* Reveal animation for sections */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* Loading screen */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-dark);
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 30px;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-logo {
+            font-size: 36px;
+            letter-spacing: 10px;
+            color: var(--accent);
+            font-family: Georgia, serif;
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 1px;
+            background: rgba(201, 169, 110, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loader-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: var(--accent);
+            width: 0;
+            animation: load-progress 2s ease forwards;
+        }
+
+        .loader-text {
+            font-size: 11px;
+            letter-spacing: 6px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        @keyframes load-progress {
+            to { width: 100%; }
+        }
+
+        /* Horizontal line decoration */
+        .line-decoration {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .line-decoration .line {
+            width: 60px;
+            height: 1px;
+            background: var(--accent);
+            opacity: 0.5;
+        }
+
+        .line-decoration .diamond {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            transform: rotate(45deg);
+        }
+
+        /* Mobile hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 1px;
+            background: var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .watch-hero {
+                display: none;
+            }
+
+            .story-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 20px 30px;
+            }
+
+            nav.scrolled {
+                padding: 15px 30px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            section {
+                padding: 80px 30px;
+            }
+
+            #hero {
+                text-align: left;
+            }
+
+            .hero-buttons {
+                justify-content: flex-start;
+            }
+
+            .hero-subtitle {
+                margin: 0 0 50px;
+                text-align: left;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .newsletter-input {
+                border-right: 1px solid rgba(201, 169, 110, 0.3);
+            }
+
+            .story-stats {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .testimonial-card {
+                min-width: 300px;
+            }
+        }
+
+        /* Background grid */
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(201, 169, 110, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201, 169, 110, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        /* Floating ring decoration */
+        .floating-ring {
+            position: absolute;
+            border: 1px solid rgba(201, 169, 110, 0.1);
+            border-radius: 50%;
+            animation: ring-float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes ring-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Watch mini showcase */
+        .showcase-section {
+            background: var(--primary);
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .showcase-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+        }
+
+        .showcase-text h2 {
+            font-size: clamp(30px, 4vw, 50px);
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .showcase-text p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 400px;
+        }
+
+        .showcase-watches {
+            display: flex;
+            gap: 20px;
+        }
+
+        .mini-watch {
+            width: 120px;
+            height: 120px;
+            position: relative;
+            transition: transform 0.4s ease;
+        }
+
+        .mini-watch:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Notification toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent);
+            color: var(--text-light);
+            padding: 16px 25px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            z-index: 9999;
+            transform: translateX(200px);
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        /* Highlight tag */
+        .new-badge {
+            background: var(--accent);
+            color: var(--bg-dark);
+            font-size: 9px;
+            letter-spacing: 2px;
+            padding: 3px 8px;
+            text-transform: uppercase;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-logo">CHRONOS</div>
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+        <div class="loader-text" id="loader-scramble">Crafting Time...</div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-follower" id="cursor-follower"></div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">✓ Added to wishlist</div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#hero" class="nav-logo">CHRONOS</a>
+        <ul class="nav-links">
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#features">Craftsmanship</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#newsletter" class="nav-cta">Enquire</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="bg-grid"></div>
+        <div class="particles" id="particles"></div>
+        <div class="hero-bg"></div>
+
+        <!-- Floating decorative rings -->
+        <div class="floating-ring" style="width:300px;height:300px;top:10%;left:5%;animation-delay:0s;"></div>
+        <div class="floating-ring" style="width:150px;height:150px;top:60%;left:15%;animation-delay:2s;"></div>
+        <div class="floating-ring" style="width:200px;height:200px;bottom:10%;right:5%;animation-delay:4s;"></div>
+
+        <div class="hero-content">
+            <p class="hero-eyebrow">Est. 1892 · Swiss Precision</p>
+            <h1 class="hero-title">
+                Where Time<br>Becomes <span class="accent-word">Art</span>
+            </h1>
+            <p class="hero-subtitle">
+                Handcrafted timepieces that marry centuries of horological tradition with contemporary elegance.
+            </p>
+            <div class="hero-buttons">
+                <a href="#collection" class="btn-primary"><span>Explore Collection</span></a>
+                <a href="#story" class="btn-secondary">Our Heritage</a>
+            </div>
+        </div>
+
+        <!-- Animated SVG Watch -->
+        <div class="watch-hero">
+            <div class="watch-glow"></div>
+            <div class="watch-svg-container">
+                <svg class="watch-face" viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg" width="280" height="280">
+                    <!-- Watch strap top -->
+                    <rect x="105" y="5" width="70" height="55" rx="8" fill="#1a1a2e" stroke="#c9a96e" stroke-width="1"/>
+                    <rect x="115" y="5" width="50" height="55" rx="6" fill="#141428"/>
+                    <line x1="115" y1="20" x2="165" y2="20" stroke="#c9a96e" stroke-width="0.5" opacity="0.5"/>
+                    <line x1="115" y1="30" x2="165" y2="30" stroke="#c9a96e" stroke-width="0.5" opacity="0.5"/>
+                    <line x1="115" y1="40" x2="165" y2="40" stroke="#c9a96e" stroke-width="0.5" opacity="0.5"/>
+                    <line x1="115" y1="50" x2="165" y2="50" stroke="#c9a96e" stroke-width="0.5" opacity="0.5"/>
+
+                    <!-- Watch strap bottom -->
+                    <rect x="105" y="220" width="70" height="55" rx="8" fill="#1a1a2e" stroke="#c9a96e" stroke-width="1"/>
+                    <rect x="115" y="220" width="50" height="55" rx="6" fill="#141428"/>
+                    <line x1="115" y1="230" x2="165" y2="230" stroke="#c9a96e" stroke-width="0.5" opacity="0.5"/>
+                    <line x1="115" y1="240" x2="165" y2="240" stroke="#c9a96e" stroke-width="0.5" opacity="0.5"/>
+                    <line x1="115" y1="250" x2="165" y2="250" stroke="#c9a96e" stroke-width="0.5" opacity="0.5"/>
+                    <line x1="115" y1="260" x2="165" y2="260" stroke="#c9a96e" stroke-width="0.5" opacity="0.5"/>
+
+                    <!-- Watch case outer -->
+                    <circle cx="140" cy="140" r="100" fill="#141428" stroke="#c9a96e" stroke-width="2.5"/>
+                    <!-- Bezel -->
+                    <circle cx="140" cy="140" r="98" fill="none" stroke="#c9a96e" stroke-width="1" opacity="0.4"/>
+                    <circle cx="140" cy="140" r="94" fill="none" stroke="#c9a96e" stroke-width="0.5" opacity="0.2"/>
+
+                    <!-- Crown -->
+                    <rect x="238" y="133" width="16" height="14" rx="3" fill="#c9a96e"/>
+                    <line x1="241" y1="137" x2="251" y2="137" stroke="#141428" stroke-width="1"/>
+                    <line x1="241" y1="141" x2="251" y2="141" stroke="#141428" stroke-width="1"/>
+                    <line x1="241" y1="145" x2="251" y2="145" stroke="#141428" stroke-width="1"/>
+
+                    <!-- Watch face -->
+                    <circle cx="140" cy="140" r="85" fill="#0d0d1a"/>
+                    <circle cx="140" cy="140" r="84" fill="none" stroke="#c9a96e" stroke-width="0.5" opacity="0.5"/>
+
+                    <!-- Hour markers -->
+                    <g stroke="#c9a96e" stroke-width="2">
+                        <!-- 12 -->
+                        <line x1="140" y1="62" x2="140" y2="72" stroke-width="3"/>
+                        <!-- 3 -->
+                        <line x1="218" y1="140" x2="208" y2="140" stroke-width="3"/>
+                        <!-- 6 -->
+                        <line x1="140" y1="218" x2="140" y2="208" stroke-width="3"/>
+                        <!-- 9 -->
+                        <line x1="62" y1="140" x2="72" y2="140" stroke-width="3"/>
+                        <!-- 1 -->
+                        <line x1="179.2" y1="70.7" x2="174.3" y2="79.2" stroke-width="1.5"/>
+                        <!-- 2 -->
+                        <line x1="209.3" y1="100.8" x2="200.8" y2="105.7" stroke-width="1.5"/>
+                        <!-- 4 -->
+                        <line x1="209.3" y1="179.2" x2="200.8" y2="174.3" stroke-width="1.5"/>
+                        <!-- 5 -->
+                        <line x1="179.2" y1="209.3" x2="174.3" y2="200.8" stroke-width="1.5"/>
+                        <!-- 7 -->
+                        <line x1="100.8" y1="209.3" x2="105.7" y2="200.8" stroke-width="1.5"/>
+                        <!-- 8 -->
+                        <line x1="70.7" y1="179.2" x2="79.2" y2="174.3" stroke-width="1.5"/>
+                        <!-- 10 -->
+                        <line x1="70.7" y1="100.8" x2="79.2" y2="105.7" stroke-width="1.5"/>
+                        <!-- 11 -->
+                        <line x1="100.8" y1="70.7" x2="105.7" y2="79.2" stroke-width="1.5"/>
+                    </g>
+
+                    <!-- Hour numbers -->
+                    <text x="140" y="90" text-anchor="middle" fill="#c9a96e" font-size="11" font-family="Georgia">12</text>
+                    <text x="200" y="145" text-anchor="middle" fill="#c9a96e" font-size="11" font-family="Georgia">3</text>
+                    <text x="140" y="200" text-anchor="middle" fill="#c9a96e" font-size="11" font-family="Georgia">6</text>
+                    <text x="82" y="145" text-anchor="middle" fill="#c9a96e" font-size="11" font-family="Georgia">9</text>
+
+                    <!-- Brand name on dial -->
+                    <text x="140" y="115" text-anchor="middle" fill="#c9a96e" font-size="9" letter-spacing="4" font-family="Georgia">CHRONOS</text>
+                    <text x="140" y="128" text-anchor="middle" fill="#a09880" font-size="6" letter-spacing="2" font-family="Georgia">SWISS MADE</text>
+
+                    <!-- Sub-dial at 6 o'clock -->
+                    <circle cx="140" cy="170" r="15" fill="none" stroke="#c9a96e" stroke-width="0.5" opacity="0.5"/>
+                    <line x1="140" y1="157" x2="140" y2="160" stroke="#c9a96e" stroke-width="0.5"/>
+                    <line x1="153" y1="170" x2="150" y2="170" stroke="#c9a96e" stroke-width="0.5"/>
+                    <line x1="140" y1="183" x2="140" y2="180" stroke="#c9a96e" stroke-width="0.5"/>
+                    <line x1="127" y1="170" x2="130" y2="170" stroke="#c9a96e" stroke-width="0.5"/>
+
+                    <!-- Hour hand -->
+                    <g class="hour-hand">
+                        <rect x="137" y="100" width="6" height="50" rx="3" fill="#c9a96e"/>
+                    </g>
+
+                    <!-- Minute hand -->
+                    <g class="minute-hand">
+                        <rect x="138.5" y="75" width="3" height="75" rx="1.5" fill="#e8d5b0"/>
+                    </g>
+
+                    <!-- Second hand -->
+                    <g class="second-hand">
+                        <rect x="139.5" y="65" width="1" height="85" rx="0.5" fill="#ff6b6b"/>
+                        <rect x="139.5" y="150" width="1" height="20" rx="0.5" fill="#ff6b6b"/>
+                    </g>
+
+                    <!-- Center dot -->
+                    <circle cx="140" cy="140" r="5" fill="#c9a96e"/>
+                    <circle cx="140" cy="140" r="2" fill="#0d0d1a"/>
+
+                    <!-- Date window -->
+                    <rect x="165" y="133" width="18" height="14" rx="2" fill="#1a1a2e" stroke="#c9a96e" stroke-width="0.5"/>
+                    <text x="174" y="143" text-anchor="middle" fill="#e8d5b0" font-size="8" font-family="Georgia">24</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span class="scroll-text">Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-section">
+        <div class="marquee-track" id="marquee">
+            <span class="marquee-item">Swiss Precision <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Handcrafted Excellence <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Sapphire Crystal <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Lifetime Warranty <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">130+ Years Heritage <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Limited Editions <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Swiss Precision <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Handcrafted Excellence <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Sapphire Crystal <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Lifetime Warranty <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">130+ Years Heritage <span class="marquee-dot">◆</span></span>
+            <span class="marquee-item">Limited Editions <span class="marquee-dot">◆</span></span>
+        </div>
+    </div>
+
+    <!-- Collection Section -->
+    <section id="collection">
+        <div class="section-header reveal">
+            <div class="line-decoration">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+            <span class="section-label">Our Collection</span>
+            <h2 class="section-title">Masterpieces of <em>Time</em></h2>
+        </div>
+
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card reveal reveal-delay-1" onclick="addToWishlist(this)">
+                <div class="product-overlay">New</div>
+                <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600&q=80" 
+                     alt="Chronos Noir Watch" class="product-img">
+                <div class="product-info">
+                    <div class="product-category">Signature Series</div>
+                    <h3 class="product-name">Chronos Noir</h3>
+                    <p class="product-desc">A symphony in darkness. Black PVD coating meets Swiss automatic movement in this statement piece for the discerning collector.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$4,850</span>
+                        <button class="product-btn">Discover</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card reveal reveal-delay-2" onclick="addToWishlist(this)">
+                <div class="product-overlay">Bestseller</div>
+                <img src="https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=600&q=80" 
+                     alt="Heritage Gold Watch" class="product-img">
+                <div class="product-info">
+                    <div class="product-category">Heritage Collection</div>
+                    <h3 class="product-name">Heritage Gold</h3>
+                    <p class="product-desc">Pure 18k yellow gold case with a champagne dial. A timeless heirloom crafted for generations to cherish.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$12,400</span>
+                        <button class="product-btn">Discover</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card reveal reveal-delay-3" onclick="addToWishlist(this)">
+                <div class="product-overlay">Limited</div>
+                <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600&q=80" 
+                     alt="Ocean Diver Watch" class="product-img">
+                <div class="product-info">
+                    <div class="product-category">Sport Collection</div>
+                    <h3 class="product-name">Ocean Diver</h3>
+                    <p class="product-desc">300m water resistance meets Swiss precision. The ultimate companion for underwater adventures and boardroom meetings alike.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$7,200</span>
+                        <button class="product-btn">Discover</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card reveal reveal-delay-1" onclick="addToWishlist(this)">
+                <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=600&q=80" 
+                     alt="Classic Silver Watch" class="product-img">
+                <div class="product-info">
+                    <div class="product-category">Classic Series</div>
+                    <h3 class="product-name">Classic Silver</h3>
+                    <p class="product-desc">Understated elegance in sterling silver. The white enamel dial with blued hands embodies the essence of classical horology.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$3,600</span>
+                        <button class="product-btn">Discover</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 5 -->
+            <div class="product-card reveal reveal-delay-2" onclick="addToWishlist(this)">
+                <div class="product-overlay">Exclusive</div>
+                <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=600&q=80" 
+                     alt="Rose Gold Lady Watch" class="product-img">
+                <div class="product-info">
+                    <div class="product-category">Lady's Collection</div>
+                    <h3 class="product-name">Rose Empress</h3>
+                    <p class="product-desc">Diamond-set bezel with mother-of-pearl dial. A feminine masterpiece that celebrates the art of Swiss watchmaking.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$18,900</span>
+                        <button class="product-btn">Discover</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 6 -->
+            <div class="product-card reveal reveal-delay-3" onclick="addToWishlist(this)">
+                <img src="https://images.unsplash.com/photo-1434056886845-dac89ffe9b56?w=600&q=80" 
+                     alt="Chronograph Watch" class="product-img">
+                <div class="product-info">
+                    <div class="product-category">Chronograph</div>
+                    <h3 class="product-name">Speedmaster Pro</h3>
+                    <p class="product-desc">Precision timing with three-register chronograph. For those who measure life in perfect increments.</p>
+                    <div class="product-footer">
+                        <span class="product-price">$9,750</span>
+                        <button class="product-btn">Discover</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="bg-grid"></div>
+        <div class="section-header reveal">
+            <div class="line-decoration">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+            <span class="section-label">Craftsmanship</span>
+            <h2 class="section-title">Built to <em>Endure</em></h2>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-item reveal reveal-delay-1">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 60 60">
+                        <circle cx="30" cy="30" r="25" stroke-width="1.5"/>
+                        <circle cx="30" cy="30" r="5" fill="#c9a96e"/>
+                        <line x1="30" y1="10" x2="30" y2="22" stroke-width="2"/>
+                        <line x1="30" y1="38" x2="30" y2="50" stroke-width="2"/>
+                        <line x1="10" y1="30" x2="22" y2="30" stroke-width="2"/>
+                        <line x1="38" y1="30" x2="50" y2="30" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Swiss Movement</h3>
+                <p class="feature-text">Every timepiece houses a certified Swiss automatic movement, crafted with 350+ individual components by master horologists.</p>
+            </div>
+
+            <div class="feature-item reveal reveal-delay-2">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 60 60">
+                        <polygon points="30,5 37,22 55,22 41,34 46,52 30,41 14,52 19,34 5,22 23,22" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Sapphire Crystal</h3>
+                <p class="feature-text">Anti-reflective sapphire crystal glass, rated 9 on the Mohs scale, ensures scratch-resistant clarity that lasts a lifetime.</p>
+            </div>
+
+            <div class="feature-item reveal reveal-delay-3">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 60 60">
+                        <path d="M10,20 Q10,10 20,10 L40,10 Q50,10 50,20 L50,40 Q50,50 40,50 L20,50 Q10,50 10,40 Z" stroke-width="1.5"/>
+                        <path d="M20,30 L27,37 L40,23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Lifetime Warranty</h3>
+                <p class="feature-text">Every Chronos timepiece comes with a comprehensive lifetime warranty, covering movement, case, and craftsmanship indefinitely.</p>
+            </div>
+
+            <div class="feature-item reveal reveal-delay-4">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 60 60">
+                        <circle cx="30" cy="30" r="22" stroke-width="1.5"/>
+                        <path d="M20,15 Q30,5 40,15" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <path d="M15,40 Q8,50 20,52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                        <path d="M45,40 Q52,50 40,52" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Water Resistance</h3>
+                <p class="feature-text">Sport and dive collections feature up to 300m water resistance with screw-down crowns and triple-sealed casings.</p>
+            </div>
+
+            <div class="feature-item reveal reveal-delay-1">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 60 60">
+                        <rect x="8" y="15" width="44" height="30" rx="4" stroke-width="1.5"/>
+                        <line x1="20" y1="25" x2="40" y2="25" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="20" y1="32" x2="35" y2="32" stroke-width="1.5" stroke-linecap="round"/>
+                        <line x1="20" y1="39" x2="30" y2="39" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Bespoke Service</h3>
+                <p class="feature-text">Our artisans offer custom engraving, dial personalization, and strap selection to create your unique signature timepiece.</p>
+            </div>
+
+            <div class="feature-item reveal reveal-delay-2">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 60 60">
+                        <path d="M30,8 L20,18 L8,18 L8,42 L52,42 L52,18 L40,18 Z" stroke-width="1.5" fill="none"/>
+                        <circle cx="30" cy="30" r="8" stroke-width="1.5"/>
+                        <line x1="30" y1="8" x2="30" y2="22" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Free Servicing</h3>
+                <p class="feature-text">Complimentary servicing every 5 years at any of our worldwide ateliers, keeping your timepiece in perfect condition.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story">
+        <div class="story-container">
+            <div class="story-content">
+                <div class="line-decoration" style="justify-content:flex-start;">
+                    <div class="line"></div>
+                    <div class="diamond"></div>
+                </div>
+                <span class="section-label">Our Heritage</span>
+                <h2 class="section-title reveal">A Legacy of <em>Precision</em></h2>
+                <p class="story-text reveal">
+                    Founded in the valleys of Geneva in 1892 by master watchmaker Heinrich Chronos, our maison has spent over a century perfecting the art of timekeeping. Each piece tells a story of dedication, precision, and the relentless pursuit of perfection.
+                </p>
+                <p class="story-text reveal reveal-delay-1">
+                    Our workshops in La Chaux-de-Fonds house over 200 master artisans, each specializing in different aspects of horological craft — from guilloche engraving to movement assembly. Every watch that leaves our atelier has passed through 847 individual quality checks.
+                </p>
+                <p class="story-text reveal reveal-delay-2">
+                    We don't just make watches. We create heirlooms — objects of enduring beauty that transcend generations and grow more meaningful with time.
+                </p>
+
+                <div class="story-stats reveal reveal-delay-3">
+                    <div>
+                        <span class="stat-number" data-target="130">0</span>
+                        <span class="stat-label">Years of Heritage</span>
+                    </div>
+                    <div>
+                        <span class="stat-number" data-target="200">0</span>
+                        <span class="stat-label">Master Artisans</span>
+                    </div>
+                    <div>
+                        <span class="stat-number" data-target="847">0</span>
+                        <span class="stat-label">Quality Checks</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-visual reveal">
+                <div class="story-image-border"></div>
+                <div class="story-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=700&q=80" 
+                         alt="Watch Craftsman">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Showcase Banner -->
+    <div class="showcase-section">
+        <div class="bg-grid"></div>
+        <div class="showcase-inner reveal">
+            <div class="showcase-text">
+                <span class="section-label">Precision Engineering</span>
+                <h2>Every Second <em style="color:var(--accent);font-style:italic;">Counts</em></h2>
+                <p style="color:var(--text-muted);font-size:14px;line-height:1.8;max-width:400px;margin-top:20px;">
+                    Our movements oscillate at 28,800 beats per hour, achieving an accuracy of ±2 seconds per day — well within COSC chronometer certification standards.
+                </p>
+                <div style="margin-top:30px;">
+                    <a href="#collection" class="btn-primary" style="display:inline-block;"><span>View All Pieces</span></a>
+                </div>
+            </div>
+            <div style="display:flex;gap:30px;align-items:center;flex-wrap:wrap;">
+                <!-- Mini animated watches -->
+                <div style="text-align:center;">
+                    <svg width="120" height="120" viewBox="0 0 120 120" style="animation:watch-float 3s ease-in-out infinite;">
+                        <rect x="45" y="2" width="30" height="25" rx="4" fill="#1a1a2e" stroke="#c9a96e" stroke-width="1"/>
+                        <rect x="45" y="93" width="30" height="25" rx="4" fill="#1a1a2e" stroke="#c9a96e" stroke-width="1"/>
+                        <circle cx="60" cy="60" r="42" fill="#141428" stroke="#c9a96e" stroke-width="2"/>
+                        <circle cx="60" cy="60" r="38" fill="#0d0d1a"/>
+                        <line x1="60" y1="28" x2="60" y2="36" stroke="#c9a96e" stroke-width="2"/>
+                        <line x1="60" y1="84" x2="60" y2="92" stroke="#c9a96e" stroke-width="2"/>
+                        <line x1="28" y1="60" x2="36" y2="60" stroke="#c9a96e" stroke-width="2"/>
+                        <line x1="84" y1="60" x2="92" y2="60" stroke="#c9a96e" stroke-width="2"/>
+                        <g style="transform-origin:60px 60px;animation:rotate-hour 43200s linear infinite;">
+                            <rect x="57.5" y="38" width="5" height="27" rx="2.5" fill="#c9a96e"/>
+                        </g>
+                        <g style="transform-origin:60px 60px;animation:rotate-minute 3600s linear infinite;">
+                            <rect x="59" y="30" width="2" height="35" rx="1" fill="#e8d5b0"/>
+                        </g>
+                        <g style="transform-origin:60px 60px;animation:rotate-second 60s steps(60) infinite;">
+                            <rect x="59.5" y="25" width="1" height="40" rx="0.5" fill="#ff6b6b"/>
+                        </g>
+                        <circle cx="60" cy="60" r="3" fill="#c9a96e"/>
+                    </svg>
+                    <p style="font-size:10px;letter-spacing:3px;color:var(--text-muted);text-transform:uppercase;margin-top:10px;">Classic</p>
+                </div>
+                <div style="text-align:center;">
+                    <svg width="140" height="140" viewBox="0 0 140 140" style="animation:watch-float 3s ease-in-out 1s infinite;">
+                        <rect x="52" y="2" width="36" height="30" rx="5" fill="#1a1a2e" stroke="#d4a843" stroke-width="1.5"/>
+                        <rect x="52" y="108" width="36" height="30" rx="5" fill="#1a1a2e" stroke="#d4a843" stroke-width="1.5"/>
+                        <circle cx="70" cy="70" r="50" fill="#141428" stroke="#d4a843" stroke-width="3"/>
+                        <circle cx="70" cy="70" r="46" fill="#0a0a15" stroke="#d4a843" stroke-width="0.5" stroke-opacity="0.5"/>
+                        <line x1="70" y1="27" x2="70" y2="37" stroke="#d4a843" stroke-width="3"/>
+                        <line x1="70" y1="103" x2="70" y2="113" stroke="#d4a843" stroke-width="3"/>
+                        <line x1="27" y1="70" x2="37" y2="70" stroke="#d4a843" stroke-width="3"/>
+                        <line x1="103" y1="70" x2="113" y2="70" stroke="#d4a843" stroke-width="3"/>
+                        <g style="transform-origin:70px 70px;animation:rotate-hour 43200s linear infinite;">
+                            <rect x="67" y="43" width="6" height="32" rx="3" fill="#d4a843"/>
+                        </g>
+                        <g style="transform-origin:70px 70px;animation:rotate-minute 3600s linear infinite;">
+                            <rect x="68.5" y="33" width="3" height="42" rx="1.5" fill="#e8d5b0"/>
+                        </g>
+                        <g style="transform-origin:70px 70px;animation:rotate-second 60s steps(60) infinite;">
+                            <rect x="69.5" y="28" width="1" height="48" rx="0.5" fill="#ff6b6b"/>
+                        </g>
+                        <circle cx="70" cy="70" r="4" fill="#d4a843"/>
+                        <text x="70" y="58" text-anchor="middle" fill="#d4a843" font-size="7" letter-spacing="2" font-family="Georgia">CHRONOS</text>
+                    </svg>
+                    <p style="font-size:10px;letter-spacing:3px;color:var(--text-muted);text-transform:uppercase;margin-top:10px;">Heritage</p>
+                </div>
+                <div style="text-align:center;">
+                    <svg width="110" height="110" viewBox="0 0 110 110" style="animation:watch-float 3s ease-in-out 2s infinite;">
+                        <rect x="40" y="2" width="30" height="22" rx="3" fill="#1a1a2e" stroke="#888" stroke-width="1"/>
+                        <rect x="40" y="86" width="30" height="22" rx="3" fill="#1a1a2e" stroke="#888" stroke-width="1"/>
+                        <circle cx="55" cy="55" r="38" fill="#1a1a2e" stroke="#888" stroke-width="2.5"/>
+                        <circle cx="55" cy="55" r="34" fill="#0d0d1a"/>
+                        <line x1="55" y1="24" x2="55" y2="32" stroke="#888" stroke-width="2"/>
+                        <line x1="55" y1="78" x2="55" y2="86" stroke="#888" stroke-width="2"/>
+                        <line x1="24" y1="55" x2="32" y2="55" stroke="#888" stroke-width="2"/>
+                        <line x1="78" y1="55" x2="86" y2="55" stroke="#888" stroke-width="2"/>
+                        <g style="transform-origin:55px 55px;animation:rotate-hour 43200s linear infinite;">
+                            <rect x="52.5" y="33" width="5" height="25" rx="2.5" fill="#888"/>
+                        </g>
+                        <g style="transform-origin:55px 55px;animation:rotate-minute 3600s linear infinite;">
+                            <rect x="54" y="27" width="2" height="30" rx="1" fill="#aaa"/>
+                        </g>
+                        <g style="transform-origin:55px 55px;animation:rotate-second 60s steps(60) infinite;">
+                            <rect x="54.5" y="22" width="1" height="37" rx="0.5" fill="#ff4444"/>
+                        </g>
+                        <circle cx="55" cy="55" r="3" fill="#888"/>
+                    </svg>
+                    <p style="font-size:10px;letter-spacing:3px;color:var(--text-muted);text-transform:uppercase;margin-top:10px;">Sport</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <section id="testimonials">
+        <div class="section-header reveal">
+            <div class="line-decoration">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+            <span class="section-label">Client Stories</span>
+            <h2 class="section-title">Worn by the <em>Discerning</em></h2>
+        </div>
+
+        <div class="testimonials-track" id="testimonials-track">
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">The Chronos Noir is simply breathtaking. The finishing on the case, the smoothness of the crown — every detail speaks of uncompromising quality. It's been three years and it still stops conversations.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JM</div>
+                    <div>
+                        <div class="author-name">James Morrison</div>
+                        <div class="author-title">CEO, Morrison Capital</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">I inherited my grandfather's Chronos from 1960 and it still keeps perfect time. That's when I knew I needed to start my own collection. Now I have seven pieces and each one is perfect in its own way.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SL</div>
+                    <div>
+                        <div class="author-name">Sophie Laurent</div>
+                        <div class="author-title">Art Director, Paris</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">The bespoke service was extraordinary. My name engraved on the caseback, a custom dial color, and they even matched the strap leather to my favorite suit. Pure luxury experience from start to finish.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">RK</div>
+                    <div>
+                        <div class="author-name">Raj Kumar</div>
+                        <div class="author-title">Architect, Mumbai</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">The Ocean Diver accompanied me on a 200m dive in the Maldives. Not a drop of water inside, and it looked as stunning underwater as it does at the boardroom table. Truly remarkable engineering.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">TC</div>
+                    <div>
+                        <div class="author-name">Thomas Chen</div>
+                        <div class="author-title">Marine Biologist</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">My Rose Empress is the single most beautiful object I own. The diamond bezel catches light in the most magical way. When Chronos says "lifetime warranty," they mean it — they service it flawlessly every five years.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AV</div>
+                    <div>
+                        <div class="author-name">Aria Vandenberg</div>
+                        <div class="author-title">Philanthropist, Geneva</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Duplicate for seamless loop -->
+            <div class="testimonial-card">
+                <div class="quote-mark">"</div>
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">The Chronos Noir is simply breathtaking. The finishing on the case, the smoothness of the crown — every detail speaks of uncompromising quality. It's been three years and it still stops conversations.</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JM</div>
+                    <div>
+                        <div class="author-name">James Morrison</div>
+                        <div class="author-title">CEO, Morrison Capital</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section id="newsletter">
+        <div class="newsletter-content">
+            <div class="line-decoration">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+            <span class="section-label">Exclusive Access</span>
+            <h2 class="newsletter-title reveal">Join the <em style="color:var(--accent);font-style:italic;">Inner Circle</em></h2>
+            <p class="newsletter-sub reveal">Be the first to discover new collections, limited editions, and private events. Enter a world where every second is extraordinary.</p>
+            <div class="newsletter-form reveal">
+                <input type="email" class="newsletter-input" placeholder="Your email address" id="email-input">
+                <button class="newsletter-submit" onclick="subscribeNewsletter()">Subscribe</button>
+            </div>
+            <p style="font-size:11px;color:var(--text-muted);margin-top:20px;letter-spacing:1px;">We respect your privacy. Unsubscribe anytime.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#hero" class="nav-logo">CHRONOS</a>
+                <p>Masters of time since 1892. Every piece we create is a testament to the enduring power of human craftsmanship and the timeless beauty of precision.</p>
+                <div class="footer-social">
+                    <a href="#" class="social-link">f</a>
+                    <a href="#" class="social-link">in</a>
+                    <a href="#" class="social-link">ig</a>
+                    <a href="#" class="social-link">yt</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Collection</h4>
+                <ul>
+                    <li><a href="#">Signature Series</a></li>
+                    <li><a href="#">Heritage Collection</a></li>
+                    <li><a href="#">Sport & Dive</a></li>
+                    <li><a href="#">Lady's Collection</a></li>
+                    <li><a href="#">Limited Editions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Bespoke Orders</a></li>
+                    <li><a href="#">Watch Servicing</a></li>
+                    <li><a href="#">Certification</a></li>
+                    <li><a href="#">Find a Retailer</a></li>
+                    <li><a href="#">Virtual Showroom</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Ateliers</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p class="footer-copyright">© 2024 Chronos Timepieces. All rights reserved.</p>
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // =====================
+        // LOADER
+        // =====================
+        const loaderWords = ['Crafting Time...', 'Precision...', 'Elegance...', 'Excellence...'];
+        let loaderWordIndex = 0;
+        const loaderScramble = document.getElementById('loader-scramble');
+
+        function scrambleText(element, targetText, duration = 800) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let frame = 0;
+            const totalFrames = Math.floor(duration / 30);
+            
+            const interval = setInterval(() => {
+                let scrambled = '';
+                for (let i = 0; i < targetText.length; i++) {
+                    if (frame / totalFrames > i / targetText.length) {
+                        scrambled += targetText[i];
+                    } else {
+                        scrambled += chars[Math.floor(Math.random() * chars.length)];
+                    }
+                }
+                element.textContent = scrambled;
+                frame++;
+                if (frame > totalFrames) {
+                    element.textContent = targetText;
+                    clearInterval(interval);
+                }
+            }, 30);
+        }
+
+        // Cycle loader text
+        const loaderInterval = setInterval(() => {
+            loaderWordIndex = (loaderWordIndex + 1) % loaderWords.length;
+            scrambleText(loaderScramble, loaderWords[loaderWordIndex]);
+        }, 600);
+
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                clearInterval(loaderInterval);
+                document.getElementById('loader').classList.add('hidden');
+                initWatchHands();
+            }, 2500);
+        });
+
+        // =====================
+        // WATCH HANDS - Real Time
+        // =====================
+        function initWatchHands() {
+            function updateHands() {
+                const now = new Date();
+                const hours = now.getHours() % 12;
+                const minutes = now.getMinutes();
+                const seconds = now.getSeconds();
+
+                const hourDeg = (hours * 30) + (minutes * 0.5);
+                const minuteDeg = minutes * 6;
+                const secondDeg = seconds * 6;
+
+                document.querySelectorAll('.hour-hand').forEach(h => {
+                    h.style.animation = 'none';
+                    h.style.transform = `rotate(${hourDeg}deg)`;
+                });
+                document.querySelectorAll('.minute-hand').forEach(m => {
+                    m.style.animation = 'none';
+                    m.style.transform = `rotate(${minuteDeg}deg)`;
+                });
+                document.querySelectorAll('.second-hand').forEach(s => {
+                    s.style.animation = 'none';
+                    s.style.transform = `rotate(${secondDeg}deg)`;
+                });
+            }
+
+            updateHands();
+            setInterval(updateHands, 1000);
+        }
+
+        // =====================
+        // CUSTOM CURSOR
+        // =====================
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        let mouseX = 0, mouseY = 0;
+        let followerX = 0, followerY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursor.style.left = mouseX - 6 + 'px';
+            cursor.style.top = mouseY - 6 + 'px';
+        });
+
+        function animateFollower() {
+            followerX += (mouseX - followerX) * 0.12;
+            followerY += (mouseY - followerY) * 0.12;
+            follower.style.left = followerX - 20 + 'px';
+            follower.style.top = followerY - 20 + 'px';
+            requestAnimationFrame(animateFollower);
+        }
+        animateFollower();
+
+        document.querySelectorAll('a, button, .product-card, .feature-item').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(2)';
+                follower.style.transform = 'scale(1.5)';
+                follower.style.borderColor = 'rgba(201,169,110,0.8)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                follower.style.transform = 'scale(1)';
+                follower.style.borderColor = 'rgba(201,169,110,0.6)';
+            });
+        });
+
+        // =====================
+        // NAVIGATION
+        // =====================
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.position = 'fixed';
+            navLinks.style.top = '70px';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'rgba(13,13,26,0.98)';
+            navLinks.style.padding = '30px';
+            navLinks.style.width = '250px';
+            navLinks.style.gap = '20px';
+            navLinks.style.borderLeft = '1px solid rgba(201,169,110,0.2)';
+        }
+
+        // =====================
+        // PARTICLES
+        // =====================
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 40; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = (Math.random() * 10) + 's';
+                particle.style.width = (Math.random() * 3 + 1) + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.opacity = Math.random() * 0.5;
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // =====================
+        // SCROLL REVEAL
+        // =====================
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // =====================
+        // COUNTER ANIMATION
+        // =====================
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            const suffix = target > 100 ? '+' : '+';
+            
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= target) {
+                    start = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(start) + suffix;
+            }, 16);
+        }
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.target);
+                    animateCounter(entry.target, target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-number[data-target]').forEach(el => {
+            counterObserver.observe(el);
+        });
+
+        // =====================
+        // TESTIMONIALS AUTO-SCROLL
+        // =====================
+        const track = document.getElementById('testimonials-track');
+        let scrollPos = 0;
+        let isScrolling = true;
+
+        function autoScrollTestimonials() {
+            if (isScrolling) {
+                scrollPos += 0.5;
+                if (scrollPos >= track.scrollWidth / 2) {
+                    scrollPos = 0;
+                }
+                track.scrollLeft = scrollPos;
+            }
+            requestAnimationFrame(autoScrollTestimonials);
+        }
+
+        track.addEventListener('mouseenter', () => isScrolling = false);
+        track.addEventListener('mouseleave', () => isScrolling = true);
+
+        autoScrollTestimonials();
+
+        // =====================
+        // SCRAMBLE TEXT EFFECT (Hero title & section headings)
+        // =====================
+        function scrambleElement(element, targetText, delay = 0) {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%';
+            let frame = 0;
+            const totalFrames = 40;
+
+            setTimeout(() => {
+                const interval = setInterval(() => {
+                    let result = '';
+                    for (let i = 0; i < targetText.length; i++) {
+                        if (targetText[i] === ' ' || targetText[i] === '\n') {
+                            result += targetText[i];
+                        } else if (frame / totalFrames > i / targetText.length) {
+                            result += targetText[i];
+                        } else {
+                            result += chars[Math.floor(Math.random() * chars.length)];
+                        }
+                    }
+                    element.textContent = result;
+                    frame++;
+                    if (frame > totalFrames) {
+                        element.textContent = targetText;
+                        clearInterval(interval);
+                    }
+                }, 40);
+            }, delay);
+        }
+
+        // Hero eyebrow scramble
+        const eyebrow = document.querySelector('.hero-eyebrow');
+        if (eyebrow) {
+            const originalText = eyebrow.textContent;
+            setTimeout(() => {
+                scrambleElement(eyebrow, originalText);
+            }, 3000);
+        }
+
+        // =====================
+        // SECTION LABEL SCRAMBLE ON SCROLL
+        // =====================
+        const labelObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.dataset.scrambled) {
+                    entry.target.dataset.scrambled = 'true';
+                    const original = entry.target.textContent;
+                    scrambleElement(entry.target, original, 300);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.section-label').forEach(el => labelObserver.observe(el));
+
+        // =====================
+        // TOAST & WISHLIST
+        // =====================
+        const toast = document.getElementById('toast');
+        let toastTimeout;
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function addToWishlist(card) {
+            const name = card.querySelector('.product-name').textContent;
+            showToast(`✓ ${name} added to wishlist`);
+        }
+
+        // =====================
+        // NEWSLETTER
+        // =====================
+        function subscribeNewsletter() {
+            const email = document.getElementById('email-input').value;
+            if (email && email.includes('@')) {
+                scrambleElement(document.querySelector('.newsletter-title'), 'Welcome to the Circle', 0);
+                document.getElementById('email-input').value = '';
+                showToast('✓ Welcome to the Inner Circle');
+            } else {
+                showToast('✗ Please enter a valid email');
+            }
+        }
+
+        document.getElementById('email-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') subscribeNewsletter();
+        });
+
+        // =====================
+        // PARALLAX ON HERO
+        // =====================
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent && scrolled < window.innerHeight) {
+                heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+                heroContent.style.opacity = 1 - scrolled / (window.innerHeight * 0.8);
+            }
+
+            const watchHero = document.querySelector('.watch-hero');
+            if (watchHero && scrolled < window.innerHeight) {
+                watchHero.style.transform = `translateY(calc(-50% + ${scrolled * 0.15}px))`;
+            }
+        });
+
+        // =====================
+        // PRODUCT CARD 3D TILT
+        // =====================
+        document.querySelectorAll('.product-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / centerY * -5;
+                const rotateY = (x - centerX) / centerX * 5;
+                card.style.transform = `translateY(-10px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // =====================
+        // FEATURE ITEM ICONS ANIMATION
+        // =====================
+        document.querySelectorAll('.feature-item').forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const svg = item.querySelector('.feature-icon svg');
+                if (svg) {
+                    svg.style.transform = 'scale(1.2) rotate(10deg)';
+                    svg.style.transition = 'transform 0.3s ease';
+                }
+            });
+            item.addEventListener('mouseleave', () => {
+                const svg = item.querySelector('.feature-icon svg');
+                if (svg) {
+                    svg.style.transform = 'scale(1) rotate(0deg)';
+                }
+            });
+        });
+
+        // =====================
+        // NAV LINK SMOOTH SCRAMBLE
+        // =====================
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            const original = link.textContent;
+            link.addEventListener('mouseenter', () => {
+                scrambleElement(link, original, 0);
+            });
+        });
+
+        // =====================
+        // DYNAMIC DATE IN WATCH
+        // =====================
+        const dateElements = document.querySelectorAll('text[fill="#e8d5b0"]');
+        const today = new Date().getDate();
+        dateElements.forEach(el => {
+            if (el.textContent === '24') {
+                el.textContent = today;
+            }
+        });
+
+        // =====================
+        // BACKGROUND AMBIENT ANIMATION
+        // =====================
+        let bgAngle = 0;
+        function animateBg() {
+            bgAngle += 0.005;
+            const rings = document.querySelectorAll('.floating-ring');
+            rings.forEach((ring, i) => {
+                const speed = (i + 1) * 0.003;
+                const x = Math.sin(bgAngle * (i + 1)) * 10;
+                const y = Math.cos(bgAngle * (i + 1)) * 8;
+                ring.style.transform = `translate(${x}px, ${y}px) rotate(${bgAngle * 20 * (i + 1)}deg)`;
+            });
+            requestAnimationFrame(animateBg);
+        }
+        animateBg();
+
+        // =====================
+        // SECTION TRANSITION LINES
+        // =====================
+        const lineObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.line').forEach((line, i) => {
+                        line.style.width = '0px';
+                        setTimeout(() => {
+                            line.style.transition = 'width 0.8s ease';
+                            line.style.width = '60px';
+                        }, 200 + i * 100);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.line-decoration').forEach(el => lineObserver.observe(el));
+
+        // =====================
+        // KEYBOARD NAVIGATION
+        // =====================
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const navLinks = document.querySelector('.nav-links');
+                navLinks.style.display = '';
+            }
+        });
+
+        console.log('%cCHRONOS — Timeless Elegance', 'color: #c9a96e; font-size: 20px; font-family: Georgia; letter-spacing: 4px;');
+        console.log('%cBuilt with passion for fine timepieces.', 'color: #a09880; font-size: 12px;');
+    </script>
+</body>
+</html>
